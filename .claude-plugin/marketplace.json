@@ -1,0 +1,14 @@
+{
+  "name": "claude-sensei",
+  "owner": {
+    "name": "ra3-cooking"
+  },
+  "description": "A small window above the prompt box that turns a rough ask into the prompt you meant.",
+  "plugins": [
+    {
+      "name": "sensei",
+      "source": "./",
+      "description": "Get the most out of Claude: better prompts, the right model for each job, and a better setup for the work you repeat. Adds an Improve button above the prompt box that reads your chat and project and writes the prompt you meant, or improves it and does the work when you end with \"use sensei\". Has starters for everyday jobs and switches like \"no AI slop\" and \"better design\"."
+    }
+  ]
+}

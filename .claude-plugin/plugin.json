@@ -1,0 +1,10 @@
+{
+  "name": "sensei",
+  "version": "1.1.0",
+  "description": "Get the most out of Claude: better prompts, the right model for each job, and a better setup for the work you repeat. Adds an Improve button above the prompt box that reads your chat and project and writes the prompt you meant, or improves it and does the work when you end with \"use sensei\". Has starters for everyday jobs and switches like \"no AI slop\" and \"better design\".",
+  "author": {
+    "name": "ra3-cooking"
+  },
+  "license": "UNLICENSED",
+  "types": "./types/index.d.ts"
+}
