@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, RenderSurface } from 'claude-code'
 
-import type { Add, Ask, Me, ModelBook, Rewrite, Shelf, Tab, Voice } from '../types'
+import type { Add, Ask, Autos, Me, ModelBook, Rewrite, Shelf, Tab, Voice } from '../types'
 import { MODELS } from './models.js'
 import { APP, BOOSTS, LIKES, MAX_BOOSTS, MAX_LIKES, MODELS_PATH, NO_ME, NO_VOICE, SHELF_PATH, SLACK, TASKS, USES, VOICE_NEEDS, addAnswer, addsIn, assess, boostLabel, boostOf, boostsFor, chatText, countJob, detectTask, fitRequest, forgetVoice, general, improvePrompt, isStill, isTelling, jobsFor, learnVoice, likeLines, mePath, mergeVoice, modelFaults, modelOf, onNote, priceNote, readAdds, refreshVoice, sentInSlack, shelfLine, skippedNote, suggestModel, taskOf, tidyMe, tidyShelf, voicePath, voiceText, wantsVoice, withAdds, without } from './core.js'
 
@@ -11,6 +11,9 @@ const IDLE: Rewrite = { state: 'idle', before: '', after: '', note: '', isPlaced
 const draft = atom({ plugin: 'sensei', key: 'draft' } as const, '')
 /** Our lines in the box: each boost's, and what the model needs. */
 const adds = atom({ plugin: 'sensei', key: 'adds' } as const, [] as Add[])
+const NO_AUTOS: Autos = { ids: [], off: [], said: [] }
+/** Boosts that went on by themselves, so they can be shown as added and stay out once taken out. */
+const autos = atom({ plugin: 'sensei', key: 'autos' } as const, NO_AUTOS)
 const fitting = atom({ plugin: 'sensei', key: 'fitting' } as const, [] as string[])
 const boostNote = atom({ plugin: 'sensei', key: 'boostNote' } as const, '')
 const turns = atom({ plugin: 'sensei', key: 'turns' } as const, 0)
@@ -68,6 +71,9 @@ async function put($: EngineInterface, ask: string, lines: Add[]): Promise<boole
   await update($, draft, () => text)
   return true
 }
+
+/** From this many words on, an ask in the middle of a chat is a job of its own, and boosts may go on by themselves. */
+const JOB_FROM = 15
 
 const EDITS = new Set(['Edit', 'Write', 'NotebookEdit'])
 
@@ -133,17 +139,20 @@ async function improve($: EngineInterface, text: string, from: 'box' | 'pane'): 
   if (from === 'box') await update($, fitting, () => [])
   await ready($, '')
   // Written again as it stands, as for another model: Undo still goes back to the person's own words, and Stop to the prompt they had. With a change by hand in between, it is a step of its own.
-  const had = await read($, rewrite)
-  const isMine = from === 'box' && had.state === 'done' && had.isPlaced
-  const isAgain = isMine && without(had.after, had.adds) === ask
-  const { was: _, ...prior } = had
-  const start = isAgain ? { own: had.own, ownAdds: had.ownAdds, prev: had.prev } : { own: text, ownAdds: mine, ...(isMine ? { prev: had.isSame ? had.prev : prior } : {}) }
+  const last = await read($, rewrite)
+  const isMine = from === 'box' && last.state === 'done' && last.isPlaced
+  const isAgain = isMine && without(last.after, last.adds) === ask
+  const { was: _, ...prior } = last
+  const start = isAgain ? { own: last.own, ownAdds: last.ownAdds, prev: last.prev } : { own: text, ownAdds: mine, ...(isMine ? { prev: last.isSame ? last.prev : prior } : {}) }
   await update($, rewrite, () => ({ ...IDLE, ...start, state: 'working' as const, before: text, addsBefore: mine, ...(isMine ? { was: prior } : {}) }))
   await seeModel($)
   const { model } = aim(await read($, book), await read($, pick), await read($, chatModel), ask)
   // In the middle of a chat, a short ask stays short: the model's own line is for a job of its own.
   const ids = [...new Set([...((await read($, turns)) > 0 ? [] : ['model']), ...boostsOf(mine), ...wanted])]
-  const got = await improvePrompt(ask, { model, ids, ...(await context($)), shelf, me: await read($, me) }, prompt => askClaude($, prompt))
+  const auto = from === 'box' ? await read($, autos) : { ...(await read($, autos)), ids: [], off: [] }
+  const had = auto.ids.filter(id => ids.includes(id) || auto.off.includes(id)).length
+  const isReply = (await read($, turns)) > 0 && assess(ask).words < JOB_FROM
+  const got = await improvePrompt(ask, { model, ids, off: [...auto.off, ...auto.said], had, isReply, ...(await context($)), shelf, me: await read($, me) }, prompt => askClaude($, prompt))
   // Sent, stopped, or started again while we were writing: this rewrite is no longer wanted.
   const now = await read($, rewrite)
   if (now.state !== 'working' || now.before !== text) return ''
@@ -152,6 +161,7 @@ async function improve($: EngineInterface, text: string, from: 'box' | 'pane'): 
     await update($, boostNote, () => got.note)
     return got.note
   }
+  await update($, autos, a => ({ ...a, ids: [...new Set([...auto.ids, ...got.auto])], off: auto.off }))
   // Said once at the start of a chat, it holds for the rest of it.
   const about = await read($, me)
   const lines = [...got.adds, ...((await read($, turns)) > 0 && !mine.some(isLike) ? [] : likeLines(about))]
@@ -182,6 +192,8 @@ async function ready($: EngineInterface, note: string) {
 /** The prompt has gone: forget the rewrite, its Undo and its questions, so the box starts clean for the next one. */
 async function sent($: EngineInterface) {
   const text = await read($, draft)
+  const went = boostsOf(addsIn(text, await read($, adds)))
+  await update($, autos, a => ({ ids: [], off: [], said: [...new Set([...a.said, ...went])] }))
   await update($, draft, () => '')
   await update($, adds, () => [])
   await update($, fitting, () => [])
@@ -222,8 +234,10 @@ async function boost($: EngineInterface, id: string) {
   await update($, boostNote, () => '')
   if (mine.some(a => a.id === id)) {
     await put($, ask, mine.filter(a => a.id !== id))
+    await update($, autos, a => ({ ...a, off: [...new Set([...a.off, id])] }))
     return
   }
+  await update($, autos, a => ({ ...a, off: a.off.filter(x => x !== id) }))
   await update($, fitting, f => [...f, id])
   const { model } = aim(await read($, book), await read($, pick), await read($, chatModel), ask)
   const about = { ask, model, taskId: detectTask(ask), me: await read($, me), ...(await context($)) }
@@ -533,6 +547,7 @@ export const register: Register = on => {
     const box = await next(e)
     if ((await read($, draft)) === '') await seeModel($)
     await update($, draft, () => box.text)
+    if (box.text.trim() === '') await update($, autos, a => ({ ...a, ids: [], off: [] }))
 
     return box
   })
@@ -542,6 +557,7 @@ export const register: Register = on => {
     await update($, draft, () => e.text)
     if (e.origin.kind === 'clear') {
       await update($, rewrite, r => (r.isPlaced ? IDLE : r))
+      await update($, autos, a => ({ ...a, ids: [], off: [] }))
       await update($, adds, () => [])
       await update($, fitting, () => [])
       await ready($, '')
@@ -625,6 +641,8 @@ export const register: Register = on => {
     if (text.startsWith(TEACH)) return text.trim() === TEACH ? <Text dimColor>Paste what you really sent under that line, then send.</Text> : next(e)
 
     const active = boostsOf(mine)
+    const byItself = (await read($, autos)).ids
+    const added = active.filter(id => byItself.includes(id))
     const waiting = await read($, fitting)
     const said = await read($, boostNote)
     const hide = <Button key="hide" role="dismiss" label="Hide" onPress={async () => {
@@ -682,7 +700,9 @@ export const register: Register = on => {
             }} />
           )}
           {isDone && ask !== without(r.after, r.adds) && <Button key="improve" label="Improve again" onPress={() => improve($, text, 'box')} />}
-          {active.map(id => chip(id, true))}
+          {active.filter(id => !added.includes(id)).map(id => chip(id, true))}
+          {added.length > 0 && <Text dimColor>Added for you:</Text>}
+          {added.map(id => chip(id, true))}
           {more.map(id => chip(id, false))}
           <Button key="more" dimColor label="Boosts" onPress={() => openPane($, 'boosts')} />
           {hide}
@@ -768,7 +788,7 @@ export const register: Register = on => {
 
         {at === 'boosts' && (
           <Box flexDirection="column" gap="sm">
-            <Text dimColor>{ask.trim() === '' ? 'Type your ask in the prompt box first, then switch on what the job needs.' : 'Tested rules that go under your prompt as they are. Pick up to 3. Press again to take one out.'}</Text>
+            <Text dimColor>{ask.trim() === '' ? 'Type your ask in the prompt box first, then switch on what the job needs.' : 'Tested rules that go under your prompt as they are. Improve adds the ones that fit. Add or take out any, up to 3.'}</Text>
             {said !== '' && <Text>{said}</Text>}
             {active.length > MAX_BOOSTS && <Text color="warning">{active.length} are on. Keep the {MAX_BOOSTS} that matter most: too many rules make the work worse.</Text>}
             {fits.length > 0 && <Text bold>{task === 'other' ? 'Good for most asks' : `Good for: ${taskOf(task ?? '').name}`}</Text>}
@@ -843,7 +863,7 @@ export const register: Register = on => {
           </Box>
         )}
 
-        <Text dimColor>No bar needed: end any message with &quot;use sensei&quot; and Claude improves it, then does the work.</Text>
+        <Text dimColor>No bar needed: end any message with &quot;use sensei&quot; and Claude improves it, then does the work. That works in regular Claude chat too, once you add Claude Sensei under Plugins there.</Text>
       </Box>
     )
   })

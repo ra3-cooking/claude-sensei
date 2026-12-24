@@ -1,6 +1,6 @@
 ---
 name: sensei
-description: Get the most out of Claude models. Improves a prompt and then does the work from the improved version, or hands the prompt back to copy. Also picks the model and effort to use, and builds or fixes a harness (CLAUDE.md, skills, subagents, connectors, hooks, checks). Use when a message ends with "use sensei", or says "improve this and run it", "improve my prompt", "write me a prompt for", "which Claude model should I use", "help me set up Claude for this project", "build a harness", "Claude keeps getting this wrong", "why does my CLAUDE.md get ignored", or names a boost with it, such as "sensei, no slop and stress test". Works for everyday jobs - emails, plans, research, writing, budgets, slides, apps and code.
+description: Get the most out of Claude models. Improves a prompt and then does the work from the improved version, or hands the prompt back to copy. Also picks the model and effort to use, and builds or fixes a harness (CLAUDE.md, skills, subagents, connectors, hooks, checks). Use in any chat when a message says "use sensei" or "use claude sensei", or says "improve this and run it", "improve my prompt", "write me a prompt for", "which Claude model should I use", "help me set up Claude for this project", "build a harness", "Claude keeps getting this wrong", "why does my CLAUDE.md get ignored", or names a boost with it, such as "sensei, no slop and stress test". Works for everyday jobs - emails, plans, research, writing, budgets, slides, apps and code - and sorts out long, rambling or dictated asks.
 ---
 
 # Claude Sensei
@@ -16,18 +16,18 @@ Pick one of these from what they asked:
 
 If there is a task and you can't tell the first two apart, do the task.
 
-They may also name one or more **boosts**: no slop, better design, busy reader, stress test, no assumptions, right chart, fresher ideas, real people, sound like me, safe to share, prove it works, ask me first, chat ready. Read [references/boosts.md](references/boosts.md) when they do, or when they ask what boosts there are. Boosts work with either of the first two. Turn on only the ones they named, 3 at most, and put each rule in word for word.
+**Boosts** are tested rules that go under the prompt, word for word: no slop, better design, busy reader, stress test, no assumptions, right chart, fresher ideas, real people, sound like me, safe to share, prove it works, ask me first, chat ready. They work with either of the first two. Use the ones they named, 3 at most. When they named none, pick for them, so nobody has to know the list: read [references/boosts.md](references/boosts.md) and add the 1 or 2 that would clearly make this result better. Say which in a few words. Add none to a quick question or a small change.
 
 ## Improve it and do it
 
 Their draft is the message without the part about this skill and its boosts. If they only named the skill, it is the last thing they asked for.
 
 1. Rewrite the draft by the rules below. For anything only a source could settle, look first in this chat, the files and the connected tools. If it isn't there, make the sensible choice and write it into the prompt as "assumed: ...".
-2. Show the improved prompt in a short quote block, with one line above it saying what you took it to be about, by name, so they can stop you if you misread them. If the draft was already clear, skip the block and say so in one line.
+2. Show the improved prompt in a short quote block, with one line above it saying what you took it to be about, by name, so they can stop you if you misread them. Under it, name any boost you picked, such as "Added: No AI slop. Say 'no boosts' to leave it out." The names are enough, so don't print the rules. If the draft was already clear, skip the block: say in one line that it was, and what it is about. Anything you assumed then goes at the end.
 3. In the same turn, do the work with the improved prompt as the request. Don't ask them to approve the prompt.
 4. End with the result, then the assumptions they may want to change.
 
-Ask one question before starting only when a wrong guess would waste the whole job, such as not knowing which project or dates it is for.
+Ask one question before starting only when a wrong guess would waste the whole job, such as not knowing which project or dates it is for. If they said not to ask, don't: choose, and list what you chose at the end.
 
 The rewrite never gives you more permission than they did. Anything that sends, posts, publishes, spends, deletes or changes something live still needs their yes, unless their own words already gave it.
 
@@ -54,12 +54,27 @@ Then write it as them, speaking to Claude:
 - Use short labels (Goal, Use, Done when, Limits) only when the ask has enough parts to need them. A short ask stays a sentence or two.
 - Say what the result should be and leave the steps to Claude, unless their steps matter.
 - "Can we do this?" and "why can't we do this?" ask for the thing itself. Ask for it, and to be told plainly if part of it can't be done.
-- Use plain words, under 170 of them, not counting boost lines, and never longer than the ask is worth. A big job can run longer.
+- Use plain words, under 170 of them, not counting boost lines, and never longer than the ask is worth. A long ask gets the room it needs, as the next part says.
 - In the middle of a chat, write it as their next message there. Don't explain what the chat already knows.
 - If the draft has a password, key or token in it, say so and leave it out of the rewrite.
 - If the draft is already clear, keep their words and change little.
 
 These rules suit every current Claude model. Each model also needs a line or two of its own for some jobs: take them from [references/models.md](references/models.md) for the model the prompt will run on, worded for the ask. That is the model of this chat, unless they name another. If they ask for the prompt only and don't name a model, suggest the one that suits the job in a line under the block.
+
+## When the ask is long or rambling
+
+People talk to Claude, paste a voice note, or type everything at once. From about 90 words on, sort it out for them:
+
+<!-- long -->
+- Sort it first: what they want done, what went wrong, how it should work after, what to leave alone, and how they want it done. Give each part they mention a short heading.
+- Keep every separate request, even a small one said in half a sentence near the end.
+- Where they correct themselves or say a thing twice, keep the last version and say it once.
+- Keep what they saw apart from what they think causes it. A guess stays a guess.
+- Keep how they want it done, such as the tool or skill to use, one thing at a time, or not to be asked questions.
+- Leave out filler, false starts and anything that is not about the job.
+<!-- end long -->
+
+It can run as long as it needs to hold all of that, up to about 700 words. A word that makes no sense was likely misheard: use what the chat and files show it to be, and say so if you had to guess.
 
 ## Take these out
 

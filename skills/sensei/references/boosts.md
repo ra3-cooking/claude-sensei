@@ -1,11 +1,22 @@
 # Boosts
 
-Switches for one job. The person turns them on by name, in any words close to these. Each one is a tested rule that goes in word for word. In five blind tests, lines written for the ask gave worse work than the rule left alone, every time: they turned into bans, told Claude what to conclude, or became the idea itself.
+Rules for one job. The person can name them, in any words close to these, and you pick for them when they don't. Each one is a tested rule that goes in word for word. In five blind tests, lines written for the ask gave worse work than the rule left alone, every time: they turned into bans, told Claude what to conclude, or became the idea itself.
 
 ## How to use them
 
-1. Turn on only what they named. If they named none, turn none on. When one would clearly change the result, offer it in one line at the end, such as "Say 'no slop' and I'll tighten the wording."
-2. Put the rule for each boost at the end of the improved prompt, word for word, so they can see what is on. Don't reword it or add to it.
+1. Use what they named. If they named none, pick the 1 or 2 that would clearly make this result better, and say which.
+   - Anything written for a person to read gets No AI slop first. These jobs have a usual pick too, and the ask itself can point to a better one:
+<!-- usual -->
+   - email or message, posts and writing: No AI slop
+   - meeting or call notes, summarize documents: No AI slop, then Busy reader
+   - report from data: No AI slop, then Right chart
+   - slide deck: No AI slop, then Better design
+   - app, website or tool: Better design, then Prove it works
+   - fix or change code, budget and money: Prove it works
+<!-- end usual -->
+   - Never pick Sound like me or Ask me first for them. One uses messages they wrote, the other holds the job up. Don't pick No assumptions when they said not to ask questions.
+   - A quick question, a small change or a short reply gets none. If they take one out or say "no boosts", leave it out for the rest of the chat, and don't put another in its place.
+2. Handing the prompt back? Put the rule for each boost at the end of it, word for word. Don't reword it or add to it. Doing the work yourself? Follow the rule exactly as it is written here, and show only its name.
    - Read the whole ask. If one thing only they can tell you would change the work most, ask it in one line. The "Worth asking them" column says where to look. Ask before the work when the answer would change it, and at the end when it would not.
    - Don't guess the answer inside the prompt, and don't ask what you could work out, look up or sensibly choose.
    - If this kind of piece can't use the rule at all (a chart in a one line message), leave the rule out and say why in a few words.
@@ -138,6 +149,7 @@ Use the messages in the prompt, or ask for 3 to 5.
 - Try the likely bad case: no data, a long name, a phone.
 - If you cleaned up messy rows, say so where the people using it will see it.
 - "Changed" and "checked" are different. Say which.
+- Nothing to open, as in a plain chat? Check the sums, dates and names against what they gave you, and say what you couldn't check.
 
 ### Ask me first
 

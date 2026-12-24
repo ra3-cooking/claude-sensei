@@ -17,7 +17,7 @@ export type Assessment = { task: string; blanks: string[]; hasSecret: boolean; c
 export type Work = { name: string; about: string }
 export type Boost = { id: string; name: string; say: string; fits: string[]; what: string; line: string; look: string; star?: string }
 /** What is known about the ask: the model it will run on, the boosts that are on, the folder, the chat, and the work this person has named. */
-export type About = { model?: Model; taskId?: string; ids?: string[]; place?: string; chat?: string; work?: Work[]; shelf?: Shelf[]; me?: Me }
+export type About = { model?: Model; taskId?: string; ids?: string[]; place?: string; chat?: string; work?: Work[]; shelf?: Shelf[]; me?: Me; off?: string[]; had?: number; isReply?: boolean }
 export type Skipped = { id: string; why: string }
 export type Read = { adds: Add[]; skipped: Skipped[]; asks: Ask[]; isRead: boolean }
 export type Written = { ask: string; about: string; job: string; boosts: string[]; adds: Add[]; skipped: Skipped[]; have: Shelf[]; asks: Ask[]; lost: string[]; extra: string[]; blanks: string[]; faults: string[] }
@@ -25,6 +25,11 @@ export type Voice = { messages: { to: string; text: string; from?: string }[]; n
 export const LINES: Line[]
 export const BOOSTS: Boost[]
 export const MAX_BOOSTS: number
+export const MAX_AUTO: number
+export const AUTO_FOR: Record<string, string[]>
+export const BY_HAND: string[]
+export const LONG_ASK: string[]
+export function autoBoosts(ask: string, job: string, about?: { picks?: string[]; on?: string[]; off?: string[]; had?: number }): string[]
 export const EXTRAS: Record<string, string>
 export const TASKS: Task[]
 export const HABITS: (Habit & { re: RegExp })[]
@@ -40,7 +45,7 @@ export function chatRequest(draft: string, about?: { work?: Work[]; me?: Me; add
 export function rewriteRequest(draft: string, about?: About): string
 export function readAdds(reply: string, ids: string[], about: About & { ask: string }): Read
 export function readRewrite(reply: string, ids: string[], about: About & { ask: string }): Written
-export function improvePrompt(ask: string, about: About, send: (prompt: string) => Promise<string>): Promise<{ isDone: false; note: string } | (Written & { isDone: true; isSame: boolean; note: string })>
+export function improvePrompt(ask: string, about: About, send: (prompt: string) => Promise<string>): Promise<{ isDone: false; note: string } | (Written & { isDone: true; isSame: boolean; note: string; auto: string[] })>
 export function addAnswer(ask: string, label: string, value: string): string
 export function isWhichOne(ask: Ask): boolean
 export function skippedNote(skipped: Skipped[]): string

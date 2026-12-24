@@ -1,6 +1,9 @@
 /** A line Claude Sensei put in a prompt: a boost's, by its id, or what the model needs, as 'model'. */
 export type Add = { id: string; text: string }
 
+/** Which boosts went on by themselves for this draft, by id, which ones the person took out, and which were sent in this chat already. */
+export type Autos = { ids: string[]; off: string[]; said: string[] }
+
 /** A question only the person can answer, with a few answers to tap. `label` starts its line in the prompt. */
 export type Ask = { label: string; question: string; options: string[] }
 
@@ -81,6 +84,8 @@ declare module 'claude-code' {
       draft: string
       /** Our lines in the prompt box, so each can come out again whatever it says. */
       adds: Add[]
+      /** Boosts that went on by themselves for this draft, the ones the person took out of it, and the ones already sent in this chat. */
+      autos: Autos
       /** Boosts Claude is writing a line for right now. */
       fitting: string[]
       /** What came of the last boost. */
