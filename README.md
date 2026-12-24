@@ -17,6 +17,13 @@ It's saved to your Claude account, so it works on the web, in the desktop app an
 
 If it's there and Claude still doesn't pick it up, open **Settings**, then **Capabilities**, and switch on code execution. Skills need it.
 
+**Looking for the window or `/coach`?** They only work in Claude Code. In a regular chat you won't see either one, and nothing is broken: **use sensei** does the same job there.
+
+| Where you are | What you use |
+| :- | :- |
+| Regular chat, on the web, in the desktop app or on your phone | End with **use sensei** |
+| Claude Code: the desktop app's Code tab, a terminal or VS Code | The window above the prompt box, and `/coach` |
+
 ## Try it
 
 > my landlord still hasnt fixed the leak under the sink, told him twice, need him to actually do something, use sensei
@@ -33,15 +40,37 @@ Claude shows you the better prompt first, then does the job. Only want the promp
 
 ## The window in Claude Code
 
-In the Claude desktop app's Code tab, a terminal or VS Code, you also get a small window above the prompt box with an **Improve** button. It reads the chat and your project first, so it knows what "the app" is.
+In Claude Code you also get a small window above the prompt box with an **Improve** button. It reads the chat and your project first, so it knows what "the app" is. Claude Code comes with a paid Claude plan.
 
-Only want it in Claude Code? Run this in a terminal:
+### Get the window in the desktop app
+
+1. Open the Claude desktop app and click the **Code** tab. The window doesn't show in regular chats, in a browser or on your phone.
+2. Sign in with the account you added sensei to.
+3. Start a new session that runs on your computer. If it asks where to run, pick **Local**, not Cloud.
+4. The window sits right above the box you type in.
+
+### Get it in a terminal or VS Code
+
+Run this in a terminal, then start a new session:
 
 ```bash
 claude plugin install sensei --marketplace ra3-cooking/claude-sensei
 ```
 
-Then start a new chat and use the window:
+### Don't see the window?
+
+Try these in order, in Claude Code:
+
+1. **Turn it on.** Type `/coach on`. It may have been hidden.
+2. **Start a new session.** One that was open before you added sensei won't have it. In a terminal, `/reload-plugins` works too.
+3. **Check sensei is there.** In the desktop app, press **+** by the box, then **Plugins**. If it's missing, follow [Add it to Claude](#add-it-to-claude) again. Step 3 is the one people miss.
+4. **Remove the other sensei.** If you added the coding tutor with the same name, take it off. Two plugins with the same name get in each other's way.
+5. **Update Claude.** Type `/status` and look for the Claude Code version. The desktop app needs 2.1.286 or later, a terminal needs 2.1.287, and the VS Code extension needs 2.1.299.
+6. **On a work account?** Your company may block windows like this one. **use sensei** can still work in a regular chat.
+
+If Claude Code doesn't know `/coach` at all, sensei hasn't loaded, so start at step 2.
+
+### Use the window
 
 1. Type what you need, or press a starter such as Email or Budget and finish the sentence.
 2. Press **Improve**. Your prompt is rewritten in the box, and **Undo** brings your own words back. Rules that fit the job go on by themselves, under **Added for you**. Press one to take it out.
@@ -58,6 +87,29 @@ Then start a new chat and use the window:
 - **In the window, nothing is sent until you press something.** When you press Improve or a boost, or pick another model for an improved prompt, a small request goes to Claude on your own account. It holds your draft, what you said under About me, the first ask and last few turns of the chat, the names of files changed lately, and the first lines of the project's README or CLAUDE.md.
 - **Passwords and keys:** anything that looks like it holds one is left out. It can miss one, so don't type them in.
 - **What you save stays on your computer.** That's About me and the messages under My voice. Claude reads your saved messages when you ask it to sound like you. Nobody who made or shared this can see any of it.
+
+## Getting new versions
+
+New versions don't always arrive by themselves, so check now and then.
+
+**Added it in Claude?**
+
+1. Open [Plugins in Claude](https://claude.ai/customize/plugins).
+2. Press **Add**, then **Manage marketplaces**.
+3. Open the menu beside **claude-sensei** and press **Check for updates**. If you see **Sync automatically**, turn it on and you won't have to do this again.
+4. Start a new chat.
+
+**Installed it from a terminal?** Run these two, in this order. The first one gets the latest list, and without it the second says you're already up to date.
+
+```bash
+claude plugin marketplace update claude-sensei
+```
+
+```bash
+claude plugin update sensei@claude-sensei
+```
+
+Then start a new session.
 
 ## Hide it or remove it
 
