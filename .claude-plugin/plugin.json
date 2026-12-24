@@ -1,6 +1,7 @@
 {
   "name": "sensei",
-  "version": "1.2.0",
+  "displayName": "Claude Sensei",
+  "version": "1.2.1",
   "description": "Say what you want the way you'd say it and end with \"use sensei\". Claude writes the prompt you meant, picks the rules that fit, like \"no AI slop\", and does the work. Works in any Claude chat. In Claude Code it also adds a small window above the prompt box with an Improve button that reads your chat and project.",
   "author": {
     "name": "ra3-cooking"

@@ -8,12 +8,14 @@ Add it once. There's nothing to learn and nothing to pick.
 
 1. Open [Plugins in Claude](https://claude.ai/customize/plugins), in a browser or the desktop app.
 2. Press **Add**, then **Add marketplace**, and paste `ra3-cooking/claude-sensei`
-3. Find **sensei** in the list and press **Add**.
+3. That only puts it on the list, so there's one more press. Find **sensei** and press **Add** on it. A coding tutor has the same name: ours starts with "Say what you want the way you'd say it".
 4. Start a new chat, ask for something, and end with **use sensei**.
+
+To check it's there, press **+** in a new chat, then **Plugins**. You should see **sensei**.
 
 It's saved to your Claude account, so it works on the web, in the desktop app and on your phone. If you use Claude Code with the same account, it shows up there too, the next time you start it.
 
-If Claude doesn't pick it up, open **Settings**, then **Capabilities**, and switch on code execution. Skills need it.
+If it's there and Claude still doesn't pick it up, open **Settings**, then **Capabilities**, and switch on code execution. Skills need it.
 
 ## Try it
 

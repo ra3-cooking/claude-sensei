@@ -4,16 +4,7 @@ Rules for one job. The person can name them, in any words close to these, and yo
 
 ## How to use them
 
-1. Use what they named. If they named none, pick the 1 or 2 that would clearly make this result better, and say which.
-   - Anything written for a person to read gets No AI slop first. These jobs have a usual pick too, and the ask itself can point to a better one:
-<!-- usual -->
-   - email or message, posts and writing: No AI slop
-   - meeting or call notes, summarize documents: No AI slop, then Busy reader
-   - report from data: No AI slop, then Right chart
-   - slide deck: No AI slop, then Better design
-   - app, website or tool: Better design, then Prove it works
-   - fix or change code, budget and money: Prove it works
-<!-- end usual -->
+1. Use what they named. If they named none, use the usual picks in [SKILL.md](../SKILL.md), and always say which you added.
    - Never pick Sound like me or Ask me first for them. One uses messages they wrote, the other holds the job up. Don't pick No assumptions when they said not to ask questions.
    - A quick question, a small change or a short reply gets none. If they take one out or say "no boosts", leave it out for the rest of the chat, and don't put another in its place.
 2. Handing the prompt back? Put the rule for each boost at the end of it, word for word. Don't reword it or add to it. Doing the work yourself? Follow the rule exactly as it is written here, and show only its name.

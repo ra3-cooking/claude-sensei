@@ -887,7 +887,7 @@ export const voicePath = id => `data/users/${id}/voice`
 export const workPath = id => `data/users/${id}/work`
 
 /** This version. The same number is in the plugin's plugin.json. */
-export const VERSION = '1.2.0'
+export const VERSION = '1.2.1'
 /** Adds a thing this person works on, newest first. The same name twice keeps the fuller description. */
 export function learnWork(work, name, about = '') {
   const n = flat(name).slice(0, 60), had = work.items.find(w => w.name.toLowerCase() === n.toLowerCase())

@@ -7,6 +7,7 @@
   "plugins": [
     {
       "name": "sensei",
+      "displayName": "Claude Sensei",
       "source": "./",
       "description": "Say what you want the way you'd say it and end with \"use sensei\". Claude writes the prompt you meant, picks the rules that fit, like \"no AI slop\", and does the work. Works in any Claude chat. In Claude Code it also adds a small window above the prompt box with an Improve button that reads your chat and project."
     }

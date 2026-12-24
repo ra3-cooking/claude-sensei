@@ -16,14 +16,38 @@ Pick one of these from what they asked:
 
 If there is a task and you can't tell the first two apart, do the task.
 
-**Boosts** are tested rules that go under the prompt, word for word: no slop, better design, busy reader, stress test, no assumptions, right chart, fresher ideas, real people, sound like me, safe to share, prove it works, ask me first, chat ready. They work with either of the first two. Use the ones they named, 3 at most. When they named none, pick for them, so nobody has to know the list: read [references/boosts.md](references/boosts.md) and add the 1 or 2 that would clearly make this result better. Say which in a few words. Add none to a quick question or a small change.
+**Boosts** are tested rules that go under the prompt, word for word: no slop, better design, busy reader, stress test, no assumptions, right chart, fresher ideas, real people, sound like me, safe to share, prove it works, ask me first, chat ready. They work with either of the first two. Use the ones they named, 3 at most, and read [references/boosts.md](references/boosts.md) for the rule of each.
+
+**When they named none, pick for them**, so nobody has to know the list. Do it every time there is something to make, before you write any of it:
+
+<!-- usual -->
+- email or message, posts and writing: No AI slop
+- meeting or call notes, summarize documents: No AI slop, then Busy reader
+- report from data: No AI slop, then Right chart
+- slide deck: No AI slop, then Better design
+- app, website or tool: Better design, then Prove it works
+- fix or change code, budget and money: Prove it works
+<!-- end usual -->
+
+If the job isn't there, anything a person will read still gets No AI slop, and a plan with a text or email in it counts. Swap a usual pick for another boost only when the ask clearly points to it. Never pick sound like me or ask me first for them. Add none to a quick question or a small change, or once they say "no boosts".
+
+The rules for the usual picks, to follow exactly as written:
+
+<!-- usual-rules -->
+- **No AI slop.** Write it the way a sharp coworker would say it: plain words, no dashes as punctuation, no "not X, but Y", no threes out of habit, no closing line that repeats the point. If a fact is missing, say so. Do not fill it in.
+- **Busy reader.** Write it for a busy reader who knows the subject but not the details. Answer first, then why it matters to them, then what you need from them. Explain technical terms in a few words or leave them out.
+- **Right chart.** Pick each chart by the point it makes: a change over time, a ranking, a gap to target, what drove a change. Put that point in the title and label the values directly. Use a table when a chart would not be clearer.
+- **Better design.** Make visuals look better. Follow the style guide if there is one. Look at it rendered, at phone size too if it is a page, and fix anything cut off, crowded or hard to read before you show me.
+- **Prove it works.** Before you call it done, open it or run it and compare the main numbers with the source. Tell me what you checked and what you could not check.
+<!-- end usual-rules -->
 
 ## Improve it and do it
 
 Their draft is the message without the part about this skill and its boosts. If they only named the skill, it is the last thing they asked for.
 
 1. Rewrite the draft by the rules below. For anything only a source could settle, look first in this chat, the files and the connected tools. If it isn't there, make the sensible choice and write it into the prompt as "assumed: ...".
-2. Show the improved prompt in a short quote block, with one line above it saying what you took it to be about, by name, so they can stop you if you misread them. Under it, name any boost you picked, such as "Added: No AI slop. Say 'no boosts' to leave it out." The names are enough, so don't print the rules. If the draft was already clear, skip the block: say in one line that it was, and what it is about. Anything you assumed then goes at the end.
+2. Show the improved prompt in a short quote block, with one line above it saying what you took it to be about, by name, so they can stop you if you misread them. If the draft was already clear, skip the block: say in one line that it was, and what it is about. Anything you assumed then goes at the end.
+   - Either way, the next line names the boosts you picked, such as "Added: No AI slop. Say 'no boosts' to leave it out." They can't take out what they can't see, so never skip this line when you picked one. The names are enough, so don't print the rules.
 3. In the same turn, do the work with the improved prompt as the request. Don't ask them to approve the prompt.
 4. End with the result, then the assumptions they may want to change.
 
@@ -34,7 +58,7 @@ The rewrite never gives you more permission than they did. Anything that sends, 
 ## Hand back the prompt
 
 1. One line saying what you took it to be about, by name.
-2. The rewritten prompt in one code block, ready to copy, with no blanks or brackets in it. Don't do the work in it.
+2. The rewritten prompt in one code block, ready to copy, with no blanks or brackets in it, and the rule for each boost at the end of it, word for word. Don't do the work in it. Right under it, name any boost you picked.
 3. Under it, up to two questions that only they can answer and that would change the result, each with 2 or 3 likely answers. Often there are none. When they answer, give the block again with the answer in it.
 
 Put anything you assumed under the block, not in it. They will paste the block somewhere else.
