@@ -1,0 +1,46 @@
+:root { --ink: #1f2421; --soft: #626b65; --paper: #f7f6f2; --card: #fff; --line: #dfddd4; --main: #2c5f4b; --on: #fff; --warn: #a3341f; --warnbg: #fbeae5; color-scheme: light dark }
+@media (prefers-color-scheme: dark) { :root { --ink: #ecebe5; --soft: #a5aca6; --paper: #171a18; --card: #212522; --line: #383e3a; --main: #8fcbb0; --on: #10211a; --warn: #ffab98; --warnbg: #40211a } }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, sans-serif }
+main { max-width: 680px; margin: 0 auto; padding: 20px 16px 88px }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 4px 0 16px } h2 { font-size: 1.15rem; margin: 0 0 10px } h3 { font-size: 1rem; margin: 16px 0 6px } p { margin: 0 0 10px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 0 0 10px }
+.row { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line) } .row:first-of-type { border-top: 0 } .row > :first-child { min-width: 0; overflow-wrap: anywhere }
+.small { color: var(--soft); font-size: .88rem } .big { font-size: 1.5rem; font-weight: 650 } .warn { color: var(--warn); background: var(--warnbg); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px }
+label { display: block; margin: 0 0 12px; font-weight: 550 }
+input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 9px } input[type=checkbox], input[type=radio] { display: inline-block; width: 20px; height: 20px; margin: 0 8px 0 0; vertical-align: -4px }
+button { min-height: 44px; padding: 9px 16px; font: inherit; font-weight: 600; color: var(--on); background: var(--main); border: 1px solid var(--main); border-radius: 9px; cursor: pointer } button.quiet { color: var(--main); background: transparent; border-color: var(--line) } button.warn { margin: 0 } button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px }
+nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 16px } nav button { color: var(--ink); background: transparent; border-color: var(--line) } nav button.on { color: var(--on); background: var(--main) }
+table { width: 100%; border-collapse: collapse } th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line) } th { color: var(--soft); font-size: .85rem; border: 0 } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums }
+details { margin: 0 0 12px } summary { cursor: pointer; font-weight: 600; padding: 6px 0 }
+#say { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 10px; color: var(--paper); background: var(--ink); box-shadow: 0 6px 24px #0004; z-index: 9 } #say.bad { background: var(--warn); color: var(--paper) }
+.btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px }
+.card.row { padding: 12px 16px; border: 1px solid var(--line) }
+.btns button { padding: 8px 10px }
+details.card { padding: 8px 16px } details.card[open] { padding-bottom: 16px } .card > :last-child { margin-bottom: 0 }
+.btns { align-items: center }
+.card .card { border: 0; padding: 0; background: none; margin: 8px 0 12px } .row > :last-child:not(:first-child) { flex-shrink: 0; max-width: 55% } .btns p { margin: 0 }
+/* a form opened inside a line gets the whole width */
+.facts { padding: 6px 16px } .facts .card.row { padding: 7px 0; margin: 0; border: 0; border-radius: 0 } .facts .card.row + .card.row { border-top: 1px solid var(--line) }
+.row:has(details[open]), .btns:has(> details[open]) { flex-wrap: wrap } .row > details[open], .row > :has(> details[open]), .btns > details[open] { flex: 1 0 100% !important; max-width: 100% !important }
+.gone { opacity: .6 } .gone > b:first-child { text-decoration: line-through }
+.card.warn .card { color: var(--ink) } .btns:empty { display: none }
+.find { margin: 0 0 12px } .find input[aria-invalid=true] { border-color: var(--warn) }
+.long { display: block; white-space: pre-line }
+/* photos */
+.pic, .photo img { display: block; max-width: 100%; max-height: 260px; border-radius: 8px; margin: 6px 0 } .photo img[hidden] { display: none } .pic4 { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none } .photo { position: relative }
+.row .small { white-space: pre-line }
+.rows { border: 0; padding: 0; margin: 0 0 14px; min-width: 0 } .rows legend { padding: 0; margin-bottom: 6px; font-weight: 600 } .row7 { border-left: 3px solid var(--line); padding-left: 12px; margin-bottom: 12px } .row7 > :last-child { margin-bottom: 0 }
+/* one thing in two or three lines: a tap opens the rest */
+.one { padding: 0 } .one > details { margin: 0 } .one > div { padding: 12px 14px 0 } .one > details > summary, .top .one > details > summary { font-weight: 400; padding: 11px 34px 11px 14px; list-style: none; position: relative } .one > details > summary::-webkit-details-marker { display: none } .one > details > summary::after { content: ''; position: absolute; right: 16px; top: 20px; width: 8px; height: 8px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg) } .one > details[open] > summary::after { transform: rotate(-135deg); top: 24px }
+.one > details > :not(summary) { margin-left: 14px; margin-right: 14px } .one > details[open] { padding-bottom: 10px } .one > .btns { margin: 0; padding: 0 14px 12px } .say2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere } .one .say2 .pic { max-height: 90px }
+.ask { margin: 0 } .ask > summary { list-style: none; padding: 8px 10px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px; color: var(--main) } .ask > summary::-webkit-details-marker { display: none } .ask .card { margin: 10px 0 0 }
+/* putting one in: the big button at the top */
+details.card.add { padding: 0; border-color: var(--main) } .add > summary { list-style: none; text-align: center; padding: 11px 16px; color: var(--on); background: var(--main); border-radius: 11px } .add > summary::-webkit-details-marker { display: none } .add[open] > summary { border-radius: 11px 11px 0 0 } .add > form.card { border: 0; background: none; margin: 0; padding: 14px }
+.none { margin: 4px 2px 12px } .none > summary { font-weight: 400 } h2 { margin-top: 20px }
+/* a fact and its answer on one line, while they fit */
+.facts .card.row > div:first-child { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 14px } .facts .card.row .small { font-size: 1rem; color: var(--ink) }
+
+.ways > div { display: flex; align-items: center; gap: .6rem; margin: .3rem 0 } .ways > div > :first-child { flex: 0 0 auto; margin: 0 } .ring a { display: block; font-weight: 700 }

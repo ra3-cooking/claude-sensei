@@ -1,15 +1,19 @@
 # Claude Sensei
 
-Say what you want the way you'd say it, typos, rambling and all. End with **use sensei**, and Claude writes the prompt you meant, shows it to you and does the work.
+Tell Claude about the app you want in one messy line. Sensei asks a few things you can tap, builds it, tests it, and hands you something your people can use from their phones.
 
-Add it once. There's nothing to learn and nothing to pick.
+> make me something for lending out our canoes, people keep texting me and i lose track
+
+You don't need a good prompt, and you don't need to know what to ask for. You know things about your own life that decide whether the app works, like who gets the last canoe or what a late one costs. Sensei gets those out of you with a few taps. The rest it finds out later: **when something happens that needs a rule, the app asks you, and goes by your answer from then on.**
+
+It's good for everyday asks too. End any message with **use sensei** and Claude writes the prompt you meant, shows it to you and does the work.
 
 ## Add it to Claude
 
 1. Open [Plugins in Claude](https://claude.ai/customize/plugins), in a browser or the desktop app.
 2. Press **Add**, then **Add marketplace**, and paste `ra3-cooking/claude-sensei`
 3. That only puts it on the list, so there's one more press. Find **sensei** and press **Add** on it. A coding tutor has the same name: ours starts with "Say what you want the way you'd say it".
-4. Start a new chat, ask for something, and end with **use sensei**.
+4. Start something new, and say what you want.
 
 To check it's there, press **+** in a new chat, then **Plugins**. You should see **sensei**.
 
@@ -17,14 +21,33 @@ It's saved to your Claude account, so it works on the web, in the desktop app an
 
 If it's there and Claude still doesn't pick it up, open **Settings**, then **Capabilities**, and switch on code execution. Skills need it.
 
-**Looking for the window or `/coach`?** They only work in Claude Code. In a regular chat you won't see either one, and nothing is broken: **use sensei** does the same job there.
+**Where to use what.** Apps and the window need Claude Code, which comes with a paid Claude plan. If you don't see the window in a regular chat, nothing is broken.
 
-| Where you are | What you use |
+| Where you are | What you get |
 | :- | :- |
-| Regular chat, on the web, in the desktop app or on your phone | End with **use sensei** |
-| Claude Code: the desktop app's Code tab, a terminal or VS Code | The window above the prompt box, and `/coach` |
+| Claude Code: the desktop app's **Code** tab, a terminal or VS Code | Real apps, the window above the prompt box, and `/coach` |
+| Regular chat, on the web, in the desktop app or on your phone | **use sensei** for any ask. An app comes out as a page in the chat, which does less |
 
-## Try it
+## Build an app
+
+1. Open the Claude desktop app, click **Code**, and pick an empty folder. If it asks where to run, pick **Local**.
+2. Say what you want, however it comes out. If you keep track of it on paper, in a sheet or in a chat now, add a photo. Messy is fine.
+3. Tap what fits when it asks, and skip what you like. It asks once.
+4. When it says it's ready, double-click **Start here** in the folder.
+5. For everybody's phone, double-click **Put it online**. It's free and says what to do. You make a free Cloudflare account or sign in to one, and you have an hour to do it.
+
+After that, use it. When a rule of yours would change something, the app asks you. If none of its answers fit, type your own, and the next time you're with Claude it gets built in. Anything else you want different, just tell Claude in the same folder.
+
+**Good for:** sign-ups, bookings, lending, rotas, who owes what, jobs and extras, orders, anything where people text you and you keep track.
+
+**Not so good for, and worth knowing before you start:**
+
+- It's made for small apps with rules, for you and people you know. Not for a shop that takes card payments, or anything medical or legal.
+- It needs Node, a free program from [nodejs.org](https://nodejs.org). If it isn't there, Claude tells you.
+- You run it, so you can see everybody's links and answers unless you've told it to keep something from you.
+- It hasn't been tried on Windows yet.
+
+## Use it for anything else
 
 > my landlord still hasnt fixed the leak under the sink, told him twice, need him to actually do something, use sensei
 
@@ -32,15 +55,13 @@ If it's there and Claude still doesn't pick it up, open **Settings**, then **Cap
 
 Claude shows you the better prompt first, then does the job. Only want the prompt? Say **improve my prompt** instead.
 
-## What it does for you
-
 - **Picks the rules that fit.** No AI slop for an email, Prove it works for a budget. It tells you which ones it added. Say **no boosts** to leave them out, or name your own, like **use sensei, stress test it**.
 - **Sorts out long, messy asks.** Talk for three minutes if you like. It keeps every request, name, number and limit, and drops the rambling.
 - **Keeps to what you said.** It doesn't add facts you didn't give. When it has to assume something, it tells you.
 
 ## The window in Claude Code
 
-In Claude Code you also get a small window above the prompt box with an **Improve** button. It reads the chat and your project first, so it knows what "the app" is. Claude Code comes with a paid Claude plan.
+In Claude Code you also get a small window above the prompt box with an **Improve** button. It reads the chat and your project first, so it knows what "the app" is. You don't need it to build an app: just say what you want.
 
 ### Get the window in the desktop app
 
@@ -83,7 +104,8 @@ If Claude Code doesn't know `/coach` at all, sensei hasn't loaded, so start at s
 
 ## What it reads, and where it goes
 
-- **In a regular chat** it's only instructions for Claude. It has no server, and it sends nothing anywhere else.
+- **An app you build** is in your folder, with what people put in it. Nobody else has it. If you put it online, it's in your own Cloudflare account.
+- **In a regular chat** Sensei is only instructions for Claude. It has no server, and it sends nothing anywhere else.
 - **In the window, nothing is sent until you press something.** When you press Improve or a boost, or pick another model for an improved prompt, a small request goes to Claude on your own account. It holds your draft, what you said under About me, the first ask and last few turns of the chat, the names of files changed lately, and the first lines of the project's README or CLAUDE.md.
 - **Passwords and keys:** anything that looks like it holds one is left out. It can miss one, so don't type them in.
 - **What you save stays on your computer.** That's About me and the messages under My voice. Claude reads your saved messages when you ask it to sound like you. Nobody who made or shared this can see any of it.

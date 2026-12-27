@@ -3,13 +3,13 @@
   "owner": {
     "name": "ra3-cooking"
   },
-  "description": "Turns a rough ask into the prompt you meant. Say \"use sensei\" in any Claude chat, or press Improve in Claude Code.",
+  "description": "Turns a messy ask into an app that works, or into the prompt you meant. Just ask for the app in Claude Code, or say \"use sensei\" in any Claude chat.",
   "plugins": [
     {
       "name": "sensei",
       "displayName": "Claude Sensei",
       "source": "./",
-      "description": "Say what you want the way you'd say it and end with \"use sensei\". Claude writes the prompt you meant, picks the rules that fit, like \"no AI slop\", and does the work. Works in any Claude chat. In Claude Code it also adds a small window above the prompt box with an Improve button that reads your chat and project."
+      "description": "Say what you want the way you'd say it. Ask for an app in one messy line, and it asks a few things you can tap, builds it and tests it, and the app keeps asking about the rules nobody thinks to mention. For anything else, end with \"use sensei\" and Claude writes the prompt you meant and does the work. In Claude Code it also adds a small window above the prompt box with an Improve button."
     }
   ]
 }

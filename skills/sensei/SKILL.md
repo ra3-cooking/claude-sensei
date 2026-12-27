@@ -9,14 +9,15 @@ Pick one of these from what they asked:
 
 | They want | Do this |
 | - | - |
+| A new app, site, tracker, sign-up list or booking page, or a change to one that has `moments.md` in its folder | Use the **app** skill that comes with this one ([../app/SKILL.md](../app/SKILL.md)) and nothing below: no rewrite to show, no boosts. If they only want the prompt, use the third row |
 | A task done, with this skill named alongside it ("...use sensei", "improve this and run it") | **Improve it and do it**, below |
 | Only the prompt ("improve my prompt", "write me a prompt for...", or it is for another chat or person) | **Hand back the prompt**, below |
 | To know which model or effort level to use | Read [references/models.md](references/models.md) |
 | Claude set up for a job or project, or a setup that keeps going wrong | Read [references/harness.md](references/harness.md) |
 
-If there is a task and you can't tell the first two apart, do the task.
+If there is a task and you can't tell whether they want it done or only want the prompt, do the task.
 
-**Boosts** are tested rules that go under the prompt, word for word: no slop, better design, busy reader, stress test, no assumptions, right chart, fresher ideas, real people, sound like me, safe to share, prove it works, ask me first, chat ready. They work with either of the first two. Use the ones they named, 3 at most, and read [references/boosts.md](references/boosts.md) for the rule of each.
+**Boosts** are tested rules that go under the prompt, word for word: no slop, better design, busy reader, stress test, no assumptions, right chart, fresher ideas, real people, sound like me, safe to share, prove it works, ask me first, chat ready. They work with a task or a prompt. Use the ones they named, 3 at most, and read [references/boosts.md](references/boosts.md) for the rule of each.
 
 **When they named none, pick for them**, so nobody has to know the list. Do it every time there is something to make, before you write any of it:
 

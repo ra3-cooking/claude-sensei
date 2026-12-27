@@ -785,10 +785,17 @@ export async function improvePrompt(ask, about, send) {
     ...(got.extra.length > 0 ? [`Check "${got.extra[0]}": it was not in your draft.`] : []),
     skippedNote(got.skipped),
   ].filter(Boolean).join(' ')
+  // A new app is asked about and checked by the app skill, where there is one, so Improve asks nothing and adds no rules for it.
+  const isTheirs = about.hasAppSkill === true && isNewApp(ask)
+  if (isTheirs) { got.asks = []; got.boosts = [] }
   // A quick reply in the middle of a chat gets no rules of its own.
-  const auto = about.isReply ? [] : autoBoosts(ask, got.job, { picks: got.boosts, on: ids, off: [...about.off ?? [], ...got.skipped.map(x => x.id)], had: about.had })
+  const auto = about.isReply || isTheirs ? [] : autoBoosts(ask, got.job, { picks: got.boosts, on: ids, off: [...about.off ?? [], ...got.skipped.map(x => x.id)], had: about.had })
   return { ...got, auto, boosts: got.boosts.filter(id => !auto.includes(id)), adds: [...got.adds, ...general(auto, { ...about, ask, taskId: got.job })], isDone: true, isSame: isSameAsk(ask, got.ask), note: check }
 }
+
+/** Whether they want an app made from scratch, which is what the app skill is for. A change to one, or something only Claude uses, is not. */
+export const isNewApp = ask => detectTask(ask) === 'app' && !/\b(skill|agent|automation|plug ?-?in|add ?-?on|extension|widget|artifact|dashboard)s?\b/i.test(ask)
+  && /\b(?:build|make|create|design|need|want|set up|start|like|have)\b[^.?!\n]{0,40}\b(?:an?|some kind of|my own|our own)\b[^.?!\n]{0,40}\b(?:apps?|website|site|web ?page|tool|tracker|game)\b|^\W*(?:an?\s+(?:[\w-]+\s+){0,2})?(?:app|website|site|tracker)\s+(?:for|that|to|where|so)\b/i.test(ask)
 
 /**
  * A prompt with its blanks taken out, or '' when that would break a sentence.
@@ -887,7 +894,7 @@ export const voicePath = id => `data/users/${id}/voice`
 export const workPath = id => `data/users/${id}/work`
 
 /** This version. The same number is in the plugin's plugin.json. */
-export const VERSION = '1.2.1'
+export const VERSION = '1.3.0'
 /** Adds a thing this person works on, newest first. The same name twice keeps the fuller description. */
 export function learnWork(work, name, about = '') {
   const n = flat(name).slice(0, 60), had = work.items.find(w => w.name.toLowerCase() === n.toLowerCase())

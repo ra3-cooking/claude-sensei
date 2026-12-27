@@ -152,7 +152,7 @@ async function improve($: EngineInterface, text: string, from: 'box' | 'pane'): 
   const auto = from === 'box' ? await read($, autos) : { ...(await read($, autos)), ids: [], off: [] }
   const had = auto.ids.filter(id => ids.includes(id) || auto.off.includes(id)).length
   const isReply = (await read($, turns)) > 0 && assess(ask).words < JOB_FROM
-  const got = await improvePrompt(ask, { model, ids, off: [...auto.off, ...auto.said], had, isReply, ...(await context($)), shelf, me: await read($, me) }, prompt => askClaude($, prompt))
+  const got = await improvePrompt(ask, { model, ids, off: [...auto.off, ...auto.said], had, isReply, ...(await context($)), shelf, me: await read($, me), hasAppSkill: true }, prompt => askClaude($, prompt))
   // Sent, stopped, or started again while we were writing: this rewrite is no longer wanted.
   const now = await read($, rewrite)
   if (now.state !== 'working' || now.before !== text) return ''
